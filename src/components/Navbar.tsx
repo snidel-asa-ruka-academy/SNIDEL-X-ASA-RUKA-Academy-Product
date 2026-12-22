@@ -12,6 +12,8 @@ interface NavbarProps {
   onChangeEdition: (id: EditionId, origin?: DropOrigin) => void;
 }
 
+const STORE_WEB_URL = 'https://snidel-store-web.vercel.app';
+
 const NAV_LINKS = [
   { label: 'Lookbook', href: '#hero' },
   { label: 'Capsule', href: '#collections' },
@@ -103,24 +105,24 @@ export function Navbar({
           </ul>
 
           <a
-            href={officialUrl}
+            href={STORE_WEB_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#1F1B1A]/35 px-5 py-2 text-[11px] font-semibold tracking-[0.2em] uppercase transition-colors duration-200 hover:border-[#1F1B1A] hover:bg-[#1F1B1A] hover:text-[#FAF7F2] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
           >
-            <span>Official Site</span>
+            <span>Web Store</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
         </div>
 
         <div className="flex items-center gap-3 lg:hidden">
           <a
-            href={officialUrl}
+            href={STORE_WEB_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 rounded-full border border-[#1F1B1A]/35 px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.16em] uppercase"
           >
-            <span>Official</span>
+            <span>Store</span>
             <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
           </a>
           <button
@@ -194,12 +196,12 @@ export function Navbar({
 
           <div className="space-y-3 border-t border-[#D4C9BC]/70 pt-4">
             <a
-              href={officialUrl}
+              href={STORE_WEB_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#1F1B1A] px-4 py-2.5 text-[11px] font-semibold tracking-[0.18em] text-[#FAF7F2] uppercase"
             >
-              <span>Visit SNIDEL.com</span>
+              <span>Open Web Store</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
             <p className="text-[10px] tracking-[0.18em] text-[#7A6658] uppercase">
