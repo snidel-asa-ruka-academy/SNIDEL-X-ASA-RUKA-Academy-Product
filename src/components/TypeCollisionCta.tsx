@@ -1,6 +1,5 @@
 import { useRef } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { SNIDEL_LINKS } from '@/data/capsule';
 import { gsap, GSAP_EDITORIAL_EASE, prefersReducedMotion, useGSAP } from '@/lib/motion';
 
 interface TypeCollisionCtaProps {
@@ -9,7 +8,7 @@ interface TypeCollisionCtaProps {
 }
 
 export function TypeCollisionCta({
-  officialUrl = SNIDEL_LINKS.mySelectFeature,
+  officialUrl: _officialUrl,
   eyebrow = 'AW26 · MY SELECT — Editorial Tribute',
 }: TypeCollisionCtaProps) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -68,7 +67,7 @@ export function TypeCollisionCta({
     <section
       ref={sectionRef}
       id="cta"
-      aria-label="Official SNIDEL Feature Link"
+      aria-label="SNIDEL Web Storefront Link"
       className="relative flex min-h-dvh flex-col justify-between overflow-hidden bg-[#FAF7F2] px-[5vw] py-16"
     >
       {/* Background rotating delicate atelier star */}
@@ -138,12 +137,12 @@ export function TypeCollisionCta({
         {/* SNIDEL Editorial Seal External CTA */}
         <div className="cta-sticker-parallax mt-10 flex justify-center sm:mt-8">
           <a
-            href={officialUrl}
+            href="https://snidel-store-web.vercel.app"
             target="_blank"
             rel="noopener noreferrer"
             className="snidel-seal animate-sticker-wobble inline-flex items-center gap-3 rounded-full border border-[#1F1B1A] bg-[#1F1B1A] px-11 py-4 text-xs font-semibold tracking-[0.24em] text-[#FAF7F2] uppercase transition-[background-color,border-color,transform] duration-300 hover:scale-105 hover:border-[#9E5A69] hover:bg-[#9E5A69] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1F1B1A]"
           >
-            <span>Visit SNIDEL Official</span>
+            <span>Visit Web Store</span>
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
@@ -152,7 +151,7 @@ export function TypeCollisionCta({
       {/* Bottom Colophon Line */}
       <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 border-t border-[#D4C9BC] pt-6 text-[11px] font-medium tracking-[0.22em] text-[#7A6658] uppercase">
         <span>04 / 04 · End of Editorial</span>
-        <span>Non-Commercial Portfolio Study · Official Link to SNIDEL.com</span>
+        <span>Non-Commercial Portfolio Study · Official Credit in Footer</span>
       </div>
     </section>
   );

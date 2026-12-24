@@ -19,8 +19,17 @@ import { SNIDEL_LINKS, type EditionId } from './capsule';
 
 const ASSET_BASE = '/images-1/';
 
-const STORE_URL: string =
-  (import.meta.env.VITE_STORE_URL as string | undefined) || 'http://localhost:8081';
+const STORE_URL: string = (
+  (import.meta.env.VITE_STORE_URL as string | undefined) ||
+  'https://snidel-store-web.vercel.app'
+).replace(/\/+$/, '');
+
+const LIVE_STORE_SLUGS = new Set([
+  'napoleon-gobelin-duo',
+  'holiday-cable-knit-cardigan',
+  'ribbon-tweed-mini-dress',
+  'satin-bias-pleated-skirt',
+]);
 
 const SIZES = ['XS', 'S', 'M', 'L'] as const;
 
@@ -434,7 +443,9 @@ export function buildRunwayCatalog(editionId: EditionId): RunwayCatalog {
           variantBase + lookIndex * 1000 + itemIndex * 100,
           itemSpec.soldOut,
         ),
-        url: `${STORE_URL}/product/${itemSpec.id}`,
+        url: LIVE_STORE_SLUGS.has(itemSpec.id)
+          ? `${STORE_URL}/products/${itemSpec.id}`
+          : `${STORE_URL}/shop`,
       };
       items.push(item);
       itemsById.set(itemSpec.id, item);

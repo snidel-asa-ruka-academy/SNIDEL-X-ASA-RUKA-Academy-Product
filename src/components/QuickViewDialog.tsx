@@ -97,16 +97,16 @@ export function QuickViewDialog({ look, onClose }: QuickViewDialogProps) {
 
             <div className="mt-8 flex flex-col gap-3">
               <a
-                href={look.officialUrl}
+                href="https://snidel-store-web.vercel.app"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#1F1B1A] px-6 py-4 text-xs font-semibold tracking-[0.2em] text-[#FAF7F2] uppercase transition-colors hover:bg-[#7A6658]"
               >
-                <span>View Official Collection on SNIDEL.com</span>
+                <span>Shop on Web Store</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
               <p className="text-center text-[10px] tracking-[0.16em] text-[#7A6658] uppercase">
-                Redirects to the official SNIDEL Japan feature page · Non-commercial lookbook preview
+                Opens SNIDEL × ASA &amp; RUKA Web Storefront · Academic Portfolio Demo
               </p>
             </div>
           </div>

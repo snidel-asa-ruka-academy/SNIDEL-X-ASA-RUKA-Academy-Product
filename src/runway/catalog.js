@@ -1,8 +1,16 @@
 export const ASSET_BASE = '/images-1/';
 export const SHOP_HOST = 'nike-makknzjs.myshopify.com';
-export const STORE_URL =
+export const STORE_URL = (
   (typeof import.meta !== 'undefined' && import.meta.env?.VITE_STORE_URL) ||
-  'http://localhost:8081';
+  'https://snidel-store-web.vercel.app'
+).replace(/\/+$/, '');
+
+const LIVE_STORE_SLUGS = new Set([
+  'napoleon-gobelin-duo',
+  'holiday-cable-knit-cardigan',
+  'ribbon-tweed-mini-dress',
+  'satin-bias-pleated-skirt',
+]);
 
 const SIZES = ['XS', 'S', 'M', 'L'];
 
@@ -22,7 +30,9 @@ function makeItem(id, name, category, price, imgFile, baseVariantId) {
       a: true,
       o: [sz],
     })),
-    url: `https://${SHOP_HOST}/products/${id}`,
+    url: LIVE_STORE_SLUGS.has(id)
+      ? `${STORE_URL}/products/${id}`
+      : `${STORE_URL}/shop`,
   };
 }
 
