@@ -5,13 +5,6 @@ export const STORE_URL = (
   'https://snidel-store-web.vercel.app'
 ).replace(/\/+$/, '');
 
-const LIVE_STORE_SLUGS = new Set([
-  'napoleon-gobelin-duo',
-  'holiday-cable-knit-cardigan',
-  'ribbon-tweed-mini-dress',
-  'satin-bias-pleated-skirt',
-]);
-
 const SIZES = ['XS', 'S', 'M', 'L'];
 
 let catalogVersion = 0;
@@ -30,9 +23,7 @@ function makeItem(id, name, category, price, imgFile, baseVariantId) {
       a: true,
       o: [sz],
     })),
-    url: LIVE_STORE_SLUGS.has(id)
-      ? `${STORE_URL}/products/${id}`
-      : `${STORE_URL}/shop`,
+    url: `${STORE_URL}/products/${id}`,
   };
 }
 

@@ -24,13 +24,6 @@ const STORE_URL: string = (
   'https://snidel-store-web.vercel.app'
 ).replace(/\/+$/, '');
 
-const LIVE_STORE_SLUGS = new Set([
-  'napoleon-gobelin-duo',
-  'holiday-cable-knit-cardigan',
-  'ribbon-tweed-mini-dress',
-  'satin-bias-pleated-skirt',
-]);
-
 const SIZES = ['XS', 'S', 'M', 'L'] as const;
 
 /** Base for variant ids — one namespace per edition so ids never collide. */
@@ -443,9 +436,7 @@ export function buildRunwayCatalog(editionId: EditionId): RunwayCatalog {
           variantBase + lookIndex * 1000 + itemIndex * 100,
           itemSpec.soldOut,
         ),
-        url: LIVE_STORE_SLUGS.has(itemSpec.id)
-          ? `${STORE_URL}/products/${itemSpec.id}`
-          : `${STORE_URL}/shop`,
+        url: `${STORE_URL}/products/${itemSpec.id}`,
       };
       items.push(item);
       itemsById.set(itemSpec.id, item);
