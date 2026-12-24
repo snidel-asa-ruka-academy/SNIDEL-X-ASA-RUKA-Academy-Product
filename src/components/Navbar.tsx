@@ -25,7 +25,7 @@ export function Navbar({
   scrolled,
   heroInk,
   editionId,
-  officialUrl,
+  officialUrl: _officialUrl,
   onChangeEdition,
 }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
