@@ -1236,7 +1236,21 @@ class RunwaySection extends HTMLElement {
   }
 
   async _addFullLook(panel) {
-    if (!panel || panel.classList.contains('is-complete')) return;
+    if (!panel) return;
+    if (panel.classList.contains('is-complete')) {
+      const ids = Array.from(panel.querySelectorAll('[data-rw-card]'))
+        .map((c) => Number(c.dataset.selected || c.dataset.variantId))
+        .filter((id) => Number.isSafeInteger(id));
+      const targetUrl =
+        sharedBag && typeof sharedBag.buildStoreImportUrl === 'function'
+          ? sharedBag.buildStoreImportUrl(ids)
+          : 'https://snidel-store-web.vercel.app/shop';
+      const opened = window.open(targetUrl, '_blank', 'noopener,noreferrer');
+      if (!opened) {
+        window.location.href = targetUrl;
+      }
+      return;
+    }
     const cta = panel.querySelector('[data-rw-all]');
     if (!cta || cta.classList.contains('is-loading')) return;
 

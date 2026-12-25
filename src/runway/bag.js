@@ -94,6 +94,34 @@ export function buildShortlistText(entries, variantMap) {
   return parts.join('\n\n');
 }
 
+const STORE_IMPORT_BASE_URL = 'https://snidel-store-web.vercel.app/shop';
+
+function extractSlugFromUrl(url) {
+  try {
+    const u = new URL(url);
+    const match = u.pathname.match(/\/products\/([a-z0-9-]+)\/?$/i);
+    return match ? match[1].toLowerCase() : null;
+  } catch {
+    return null;
+  }
+}
+
+export function buildStoreImportUrlFromEntries(list, variantMap) {
+  const parts = [];
+  for (const entry of list) {
+    if (parts.length >= 12) break;
+    const hit = variantMap.get(Number(entry.id));
+    if (!hit) continue;
+    const slug = extractSlugFromUrl(validateShopUrl(hit.item.url));
+    if (!slug) continue;
+    const size = String(hit.variant.o?.[0] ?? '').trim().toUpperCase();
+    const qty = Math.max(1, Math.min(20, Number(entry.quantity) || 1));
+    parts.push(size ? (qty > 1 ? `${slug}:${size}:${qty}` : `${slug}:${size}`) : slug);
+  }
+  if (parts.length === 0) return STORE_IMPORT_BASE_URL;
+  return `${STORE_IMPORT_BASE_URL}?importBag=${encodeURIComponent(parts.join(','))}`;
+}
+
 export function createStylingBag({
   catalogData = null,
   storage = typeof window !== 'undefined' ? window.localStorage : null,
@@ -171,6 +199,7 @@ export function createStylingBag({
     const listEl = documentRef.getElementById('bag-items');
     const totalEl = documentRef.getElementById('bag-total');
     const exportBtn = documentRef.getElementById('export-bag');
+    const storeBagLink = documentRef.getElementById('open-store-bag');
     if (!listEl || !totalEl || !exportBtn) return;
 
     listEl.innerHTML = '';
@@ -187,6 +216,10 @@ export function createStylingBag({
       listEl.appendChild(empty);
       totalEl.textContent = '';
       exportBtn.disabled = true;
+      if (storeBagLink) {
+        storeBagLink.setAttribute('href', STORE_IMPORT_BASE_URL);
+        storeBagLink.setAttribute('aria-disabled', 'true');
+      }
       return;
     }
 
@@ -242,6 +275,10 @@ export function createStylingBag({
 
     totalEl.textContent = `Reference subtotal ${formatMoneyVND(subtotal)}`;
     exportBtn.disabled = false;
+    if (storeBagLink) {
+      storeBagLink.setAttribute('href', buildStoreImportUrlFromEntries(entries, variantMap));
+      storeBagLink.removeAttribute('aria-disabled');
+    }
   }
 
   async function add(itemsToAdd) {
@@ -349,6 +386,11 @@ export function createStylingBag({
     add,
     renderDialog,
     updateCounters,
+    buildStoreImportUrl: (variantIds) => {
+      ensureCatalog();
+      const list = (variantIds || []).map((id) => ({ id: Number(id), quantity: 1 }));
+      return buildStoreImportUrlFromEntries(list, variantMap);
+    },
     getEntries: () => entries.slice(),
   };
 }

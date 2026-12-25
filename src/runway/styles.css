@@ -1767,7 +1767,7 @@ runway-section.rw--morph .rw__hero.is-on .rw__morph {
   background: var(--rw-accent);
   color: var(--rw-on-accent);
   animation: rw-glow 1.8s var(--rw-ease);
-  cursor: default;
+  cursor: pointer;
 }
 
 :where(runway-section, .rw-sheet-host) .rw__look-panel.is-complete .rw__cta-add,
