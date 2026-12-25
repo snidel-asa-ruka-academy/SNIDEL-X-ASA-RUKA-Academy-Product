@@ -3,6 +3,25 @@ import { ArrowUpRight, X } from 'lucide-react';
 import type { CapsuleLook } from '@/data/capsule';
 import { EditorialMediaFrame } from './EditorialMediaFrame';
 
+const STORE_SHOP_URL = 'https://snidel-store-web.vercel.app/shop';
+
+const EDIT_LABEL_PARAM: Record<CapsuleLook['editLabel'], string> = {
+  'ASA EDIT': 'ASA_EDIT',
+  'RUKA EDIT': 'RUKA_EDIT',
+  'DUO EDIT': 'DUO_EDIT',
+};
+
+function buildLookStoreUrl(look: CapsuleLook): string {
+  const params = new URLSearchParams();
+  if (look.officialUrl.includes('/1201/')) {
+    params.set('editionCode', '1201');
+  } else if (look.officialUrl.includes('/1023/')) {
+    params.set('editionCode', '1023');
+  }
+  params.set('editLabel', EDIT_LABEL_PARAM[look.editLabel]);
+  return `${STORE_SHOP_URL}?${params.toString()}`;
+}
+
 interface QuickViewDialogProps {
   look: CapsuleLook | null;
   onClose: () => void;
@@ -97,7 +116,7 @@ export function QuickViewDialog({ look, onClose }: QuickViewDialogProps) {
 
             <div className="mt-8 flex flex-col gap-3">
               <a
-                href="https://snidel-store-web.vercel.app"
+                href={buildLookStoreUrl(look)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#1F1B1A] px-6 py-4 text-xs font-semibold tracking-[0.2em] text-[#FAF7F2] uppercase transition-colors hover:bg-[#7A6658]"

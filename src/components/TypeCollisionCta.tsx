@@ -137,7 +137,7 @@ export function TypeCollisionCta({
         {/* SNIDEL Editorial Seal External CTA */}
         <div className="cta-sticker-parallax mt-10 flex justify-center sm:mt-8">
           <a
-            href="https://snidel-store-web.vercel.app"
+            href="https://snidel-store-web.vercel.app/shop"
             target="_blank"
             rel="noopener noreferrer"
             className="snidel-seal animate-sticker-wobble inline-flex items-center gap-3 rounded-full border border-[#1F1B1A] bg-[#1F1B1A] px-11 py-4 text-xs font-semibold tracking-[0.24em] text-[#FAF7F2] uppercase transition-[background-color,border-color,transform] duration-300 hover:scale-105 hover:border-[#9E5A69] hover:bg-[#9E5A69] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1F1B1A]"

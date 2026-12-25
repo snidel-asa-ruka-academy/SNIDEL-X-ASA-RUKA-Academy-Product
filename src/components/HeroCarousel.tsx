@@ -291,7 +291,7 @@ export function HeroCarousel({
             </button>
 
             <a
-              href="https://snidel-store-web.vercel.app"
+              href="https://snidel-store-web.vercel.app/shop"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 border-b border-[#1F1B1A]/60 pb-1 text-[11px] font-semibold tracking-[0.22em] text-[#1F1B1A] uppercase transition-[opacity,border-color] duration-200 hover:border-[#1F1B1A] hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1F1B1A]"
